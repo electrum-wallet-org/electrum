@@ -17,8 +17,10 @@ Electrum itself is pure Python, and so are most of the required dependencies,
 but not everything. The following sections describe how to run from source, but here
 is a TL;DR:
 
+```
 $ sudo apt-get install libsecp256k1-dev
 $ ELECTRUM_ECC_DONT_COMPILE=1 python3 -m pip install --user ".[gui,crypto]"
+```
 
 
 ### Not pure-python dependencies
@@ -27,13 +29,17 @@ $ ELECTRUM_ECC_DONT_COMPILE=1 python3 -m pip install --user ".[gui,crypto]"
 
 If you want to use the Qt interface, install the Qt dependencies:
 
+```
 $ sudo apt-get install python3-pyqt6
+```
 
 #### QR code scanning
 
 QR code recognition uses QtMultimedia and zxing-cpp (https://github.com/zxing-cpp/zxing-cpp/):
 
+```
 $ sudo apt-get install python3-pyqt6.qtmultimedia libzxing3  # (or libzxing4)
+```
 
 #### libsecp256k1
 
@@ -46,11 +52,15 @@ as part of the electrum-ecc dependency. This can be opted-out of,
 by setting the ELECTRUM_ECC_DONT_COMPILE=1 environment variable.
 For the compilation to work, besides a C compiler, you need at least:
 
+```
 $ sudo apt-get install automake libtool
+```
 
 If you opt out of the compilation, you need to provide libsecp in another way, e.g.:
 
+```
 $ sudo apt-get install libsecp256k1-dev
+```
 
 #### cryptography
 
@@ -58,7 +68,9 @@ Due to the need for fast symmetric ciphers,
 cryptography (https://github.com/pyca/cryptography) is required.
 Install from your package manager (or from pip):
 
+```
 $ sudo apt-get install python3-cryptography
+```
 
 #### hardware-wallet support
 
@@ -73,12 +85,16 @@ Electrum from its root directory without installing it on your
 system; all the pure python dependencies are included in the 'packages'
 directory. To run Electrum from its root directory, just do:
 
+```
 $ ./run_electrum
+```
 
 You can also install Electrum on your system, by running this command:
 
+```
 $ sudo apt-get install python3-setuptools python3-pip
 $ python3 -m pip install --user .
+```
 
 This will download and install the Python dependencies used by
 Electrum instead of using the 'packages' directory.
@@ -93,35 +109,47 @@ and contrib/osx/README_macos.md for macOS)
 
 Check out the code from GitHub:
 
+```
 $ git clone https://github.com/electrum-wallet-org/electrum.git
 $ cd electrum
 $ git submodule update --init
+```
 
 Run install (this should install dependencies):
 
+```
 $ python3 -m pip install --user -e .
+```
 
 Create translations (optional):
 
+```
 $ sudo apt-get install gettext
 $ ./contrib/locale/build_locale.sh electrum/locale/locale electrum/locale/locale
+```
 
 Finally, to start Electrum:
 
+```
 $ ./run_electrum
+```
 
 
 ### Run tests
 
 Run unit tests with pytest:
 
+```
 $ pytest tests -v
+```
 
 (can be parallelized with -n auto option, using pytest-xdist plugin)
 
 To run a single file, specify it directly like this:
 
+```
 $ pytest tests/test_bitcoin.py -v
+```
 
 
 ## Creating Binaries
